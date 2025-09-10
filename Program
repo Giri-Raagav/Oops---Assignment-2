@@ -1,0 +1,52 @@
+package teacher;
+
+class Teacher {
+    String name;
+    int age;
+
+    Teacher(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void displayDetails() {
+        System.out.println("Teacher Name: " + name);
+        System.out.println("Teacher Age: " + age);
+    }
+}
+
+class MathTeacher extends Teacher {
+    String subject = "Mathematics";
+
+    MathTeacher(String name, int age) {
+        super(name, age);
+    }
+
+    void teach() {
+        System.out.println(name + " teaches " + subject);
+    }
+}
+
+class ScienceTeacher extends Teacher {
+    String subject = "Science";
+
+    ScienceTeacher(String name, int age) {
+        super(name, age);
+    }
+
+    void teach() {
+        System.out.println(name + " teaches " + subject);
+    }
+}
+
+public class HierarchicalInheritanceDemo {
+    public static void main(String[] args) {
+        MathTeacher mt = new MathTeacher("Mr. Arjun", 40);
+        mt.teach();
+
+        System.out.println("--- Science Teacher ---");
+        ScienceTeacher st = new ScienceTeacher("Ms. Priya", 35);
+        st.displayDetails();
+        st.teach();
+    }
+}
